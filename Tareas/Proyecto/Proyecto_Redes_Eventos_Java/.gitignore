@@ -1,0 +1,10 @@
+# Artefactos de compilación de Maven
+target/
+
+# Salidas generadas por el modo consola o la exportación
+salidas/
+
+# Archivos de IDE
+*.iml
+.idea/
+.vscode/

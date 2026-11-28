@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  Descriptor de proyecto Maven para la versión Java del proyecto
+  "Planificación de redes temporales para eventos masivos".
+
+  Decisiones de construcción (equivalen a lo documentado en el diseño de la migración):
+    - Java 17 (LTS) como versión del lenguaje y del bytecode generado (maven.compiler.release).
+    - Maven como gestor de dependencias y de construcción.
+    - Sin dependencias externas: se usa únicamente la biblioteca estándar del JDK
+      (Swing y Java2D reemplazan a Tkinter + matplotlib; un parser JSON propio
+      reemplaza al módulo json de Python). Así el proyecto compila y se ejecuta
+      sin descargar artefactos de red más allá de los plugins de Maven.
+    - El plugin exec permite lanzar la aplicación con: mvn -q exec:java
+-->
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+
+    <groupId>co.edu.udistrital.redeseventos</groupId>
+    <artifactId>proyecto-redes-eventos</artifactId>
+    <version>1.0.0</version>
+    <packaging>jar</packaging>
+
+    <name>Proyecto Redes Eventos (Java)</name>
+    <description>
+        Planificación de redes temporales para eventos masivos: envolvente convexa
+        (Monotone Chain) y flujo máximo (Dinic / Edmonds-Karp) con corte mínimo.
+        Migración fiel a Java del proyecto original en Python.
+    </description>
+
+    <properties>
+        <!-- Versión de Java del lenguaje y del bytecode generado -->
+        <maven.compiler.release>17</maven.compiler.release>
+        <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+        <!-- Clase principal de la aplicación -->
+        <exec.mainClass>launcher.Main</exec.mainClass>
+    </properties>
+
+    <build>
+        <plugins>
+            <!-- Compilador: fija el nivel de lenguaje/bytecode a Java 17 -->
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-compiler-plugin</artifactId>
+                <version>3.13.0</version>
+            </plugin>
+            <!-- Permite ejecutar la aplicación desde la terminal con exec:java -->
+            <plugin>
+                <groupId>org.codehaus.mojo</groupId>
+                <artifactId>exec-maven-plugin</artifactId>
+                <version>3.5.0</version>
+                <configuration>
+                    <mainClass>${exec.mainClass}</mainClass>
+                </configuration>
+            </plugin>
+        </plugins>
+    </build>
+</project>
