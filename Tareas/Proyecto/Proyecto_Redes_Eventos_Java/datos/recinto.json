@@ -1,0 +1,92 @@
+{
+  "meta": {
+    "nombre": "Recinto Festival Ribera",
+    "descripcion": "Plano sintético de un evento masivo al aire libre. Coordenadas en metros. Capacidad de cada camino C = A x D (ancho útil en m por tasa de circulación en personas/s por metro). Es una estimación teórica, no una predicción del comportamiento humano.",
+    "unidad_coordenadas": "metros",
+    "unidad_capacidad": "personas_por_segundo",
+    "tasa_p_s_m": 1.1,
+    "supuestos": [
+      "D = 1.1 personas/s por metro de ancho útil (valor de referencia adoptado para flujo peatonal fluido; equivale a 66 personas/min por metro).",
+      "Los pasillos son bidireccionales y tienen la misma capacidad en ambos sentidos.",
+      "La capacidad de una puerta es la suma de las capacidades de los caminos que arrancan en ella.",
+      "Las zonas internas absorben todo el flujo que llega (la limitación la imponen los caminos, no el aforo)."
+    ]
+  },
+  "accesos": [
+    {"id": "P1", "nombre": "Puerta Norte", "x": 20, "y": 180, "modalidad": "peatonal", "funcion": "mixta"},
+    {"id": "P2", "nombre": "Puerta Noreste", "x": 110, "y": 190, "modalidad": "peatonal", "funcion": "mixta"},
+    {"id": "P3", "nombre": "Puerta Este", "x": 185, "y": 120, "modalidad": "mixta", "funcion": "mixta"},
+    {"id": "P4", "nombre": "Puerta Sur", "x": 120, "y": 15, "modalidad": "peatonal", "funcion": "mixta"},
+    {"id": "P5", "nombre": "Puerta Oeste", "x": 10, "y": 70, "modalidad": "vehicular", "funcion": "mixta"},
+    {"id": "S1", "nombre": "Salida de emergencia Este", "x": 185, "y": 45, "modalidad": "peatonal", "funcion": "salida"}
+  ],
+  "zonas_internas": [
+    {"id": "Z_ESC", "nombre": "Explanada Escenario", "x": 95, "y": 110, "aforo": 18000},
+    {"id": "Z_GAS", "nombre": "Zona Gastronomica", "x": 150, "y": 70, "aforo": 6000},
+    {"id": "Z_VIP", "nombre": "Zona VIP", "x": 60, "y": 55, "aforo": 2500}
+  ],
+  "nodos_camino": [
+    {"id": "C1", "x": 55, "y": 150},
+    {"id": "C2", "x": 120, "y": 150},
+    {"id": "C3", "x": 160, "y": 110},
+    {"id": "C4", "x": 90, "y": 80},
+    {"id": "C5", "x": 40, "y": 90}
+  ],
+  "caminos": [
+    {"de": "P1", "a": "C1", "ancho_util_m": 7.0, "nota": "rampa de acceso norte (amplia)"},
+    {"de": "P2", "a": "C2", "ancho_util_m": 7.0, "nota": "pasillo noreste (amplio)"},
+    {"de": "P3", "a": "C3", "ancho_util_m": 8.0, "nota": "acceso este (muy amplio)"},
+    {"de": "P4", "a": "C4", "ancho_util_m": 6.0, "nota": "puerta sur (amplia)"},
+    {"de": "P5", "a": "C5", "ancho_util_m": 6.0, "nota": "control vehicular + peatonal oeste"},
+    {"de": "C1", "a": "C2", "ancho_util_m": 5.0, "nota": "eje transversal norte"},
+    {"de": "C1", "a": "C5", "ancho_util_m": 3.0, "nota": "bajada oeste"},
+    {"de": "C2", "a": "C3", "ancho_util_m": 4.0, "nota": "conector noreste-este"},
+    {"de": "C2", "a": "C4", "ancho_util_m": 4.5, "nota": "eje central"},
+    {"de": "C3", "a": "C4", "ancho_util_m": 2.0, "nota": "cuello hacia centro (estrecho)"},
+    {"de": "C4", "a": "C5", "ancho_util_m": 3.0, "nota": "conector sur-oeste"},
+    {"de": "C1", "a": "Z_ESC", "ancho_util_m": 4.0, "nota": "entrada escenario norte"},
+    {"de": "C2", "a": "Z_ESC", "ancho_util_m": 3.5, "nota": "entrada escenario noreste"},
+    {"de": "C4", "a": "Z_ESC", "ancho_util_m": 3.0, "nota": "entrada escenario sur (estrecha)"},
+    {"de": "C3", "a": "Z_GAS", "ancho_util_m": 3.0, "nota": "acceso gastronomia"},
+    {"de": "C4", "a": "Z_GAS", "ancho_util_m": 2.5, "nota": "acceso gastronomia sur"},
+    {"de": "C5", "a": "Z_VIP", "ancho_util_m": 2.5, "nota": "acceso VIP controlado"},
+    {"de": "C4", "a": "Z_VIP", "ancho_util_m": 2.0, "nota": "acceso VIP interior"},
+    {"de": "S1", "a": "Z_GAS", "ancho_util_m": 4.0, "nota": "salida de emergencia este (solo evacuación)"}
+  ],
+  "grupos_captacion": {
+    "descripcion": "Agrupaciones de puntos (accesos y nodos cercanos) cuya envolvente convexa define la zona de influencia. Solo organiza espacialmente los accesos: no determina la conectividad, que viene de 'caminos'.",
+    "grupos": [
+      {
+        "id": "G_NORTE",
+        "nombre": "Captacion Norte",
+        "puntos": [
+          "P1",
+          "P2",
+          "C1",
+          "C2"
+        ]
+      },
+      {
+        "id": "G_ESTE",
+        "nombre": "Captacion Este",
+        "puntos": [
+          "P3",
+          "C2",
+          "C3",
+          "C4",
+          "S1"
+        ]
+      },
+      {
+        "id": "G_SUR",
+        "nombre": "Captacion Sur-Oeste",
+        "puntos": [
+          "P4",
+          "P5",
+          "C4",
+          "C5"
+        ]
+      }
+    ]
+  }
+}
